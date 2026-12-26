@@ -1,10 +1,8 @@
 package dio.budgeting.domain;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 @Getter
-@AllArgsConstructor
 public class Transaction {
     private TransactionId id;
     private String description;
@@ -12,7 +10,18 @@ public class Transaction {
     private Category category;
 
     public Transaction(String description, long amount, Category category) {
-        this.id = new TransactionId();
+        this(new TransactionId(), description, amount, category);
+    }
+
+    public Transaction(TransactionId id, String description, long amount, Category category) {
+        if (description == null || description.isBlank()) {
+            throw new IllegalArgumentException("description must not be blank");
+        }
+        if (amount <= 0) {
+            throw new IllegalArgumentException("amount must be greater than zero");
+        }
+
+        this.id = id;
         this.description = description;
         this.amount = amount;
         this.category = category;

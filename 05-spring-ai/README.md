@@ -83,3 +83,13 @@ Run the application and tests:
 
 - Educational final project focused on AI plus architectural discipline.
 - External provider integration tests may require active credentials.
+
+## Validação de transações
+
+A classe `Transaction` valida os dados ao criar ou reconstruir uma transação. Valores menores ou iguais a zero e descrições nulas, vazias ou compostas apenas por espaços são rejeitados com `IllegalArgumentException`.
+
+Os testes unitários em `TransactionTest.java` verificam essas condições inválidas. Para executar a suíte de testes no Windows, use:
+
+```powershell
+.\gradlew.bat test
+```
